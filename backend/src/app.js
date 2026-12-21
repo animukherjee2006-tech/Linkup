@@ -9,7 +9,9 @@ const userpost = require('../src/routes/profile.route');
 const chatroutes = require('../src/routes/chat.routes');
 const commentroutes = require('../src/routes/commentRoute');
 const communityroutes = require('../src/routes/community.routes');
-const notificationroutes = require('../src/routes/notification.routes');
+const notificationroutes = require('../src/routes/notification.routes')
+const discoveryroutes = require('../src/routes/discovery.routes')
+const aiAssistantRoutes = require('../src/routes/aiAssistant.routes');
 
 const cookieparser = require('cookie-parser');
 const cors = require('cors');
@@ -44,6 +46,8 @@ app.use('/api/userpost', userpost);
 app.use('/api/chat', chatroutes);
 app.use('/api/comment', commentroutes);
 app.use('/api/communities', communityroutes);
-app.use('/api/notifications', notificationroutes);
+app.use('/api/notifications', notificationroutes)
+app.use('/api/discovery', discoveryroutes)
+app.use('/api/ai-assistant', aiAssistantRoutes);
 
 module.exports = app;

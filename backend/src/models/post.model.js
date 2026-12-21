@@ -19,6 +19,14 @@ const postschema = new mongoose.Schema({
         type: String,
         enum: ["image", "video", "text"],
         default: "text"
+    },
+    embedding: {
+        type: [Number],
+        default: undefined
+    },
+    embeddingUpdatedAt: {
+        type: Date,
+        default: null
     }
 }, {
     timestamps: true

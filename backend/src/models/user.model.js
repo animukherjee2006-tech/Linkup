@@ -31,9 +31,21 @@ const userschema= new mongoose.Schema({
         type:String,
         required:true
     },
-     isverified:{
-        type:Boolean,
-        default:false
+    interests: {
+        type: [String],
+        default: []
+    },
+    skills: {
+        type: [String],
+        default: []
+    },
+    interestEmbedding: {
+        type: [Number],
+        default: undefined
+    },
+    embeddingUpdatedAt: {
+        type: Date,
+        default: null
     }
 },
 {timestamps:true}
