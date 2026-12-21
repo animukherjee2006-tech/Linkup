@@ -23,6 +23,7 @@ const io = new Server(server, {
   }
 });
 
+app.set('io', io)
 chatsockets(io)
 
 const PORT= process.env.PORT || 3000

@@ -16,7 +16,6 @@ import Settings from './pages/Settings';
 import CreatePost from './pages/Createpost';
 import ChatPage from "./pages/ChatPage";
 import OtherUserProfile from './pages/OtherUserProfile';
-import ForgotPassword from './components/ForgotPassword';
 
 
 
@@ -43,6 +42,10 @@ function App() {
             <Route path="chat" element={<ChatPage />} />
             <Route path="profile/:id" element={<Profile />} />
             <Route path='otherprofile/:id' element={<OtherUserProfile/>}/>
+            <Route path="communities" element={<ExploreCommunities />} />
+            <Route path="communities/create" element={<CreateCommunity />} />
+            <Route path="communities/my" element={<MyCommunities />} />
+            <Route path="communities/:slug" element={<CommunityDetails />} />
             
           </Route>
         </Route>

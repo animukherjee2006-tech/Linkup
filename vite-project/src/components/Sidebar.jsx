@@ -10,6 +10,7 @@ const Sidebar = ({ onLinkClick }) => {
   const menuItems = [
     { name: "Home", path: "/mainlayout/home", icon: "🏠" },
     { name: "Explore", path: "/mainlayout/search", icon: "🧭" },
+    { name: "Communities", path: "/mainlayout/communities", icon: "👥" },
     { name: "Messages", path: "chat", icon: "💬" },
     { name: "Profile", path: "/mainlayout/profile", icon: "👤" },
     { name: "Settings", path: "settings", icon: "⚙️" },

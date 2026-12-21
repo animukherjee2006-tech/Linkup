@@ -28,6 +28,7 @@ const CreatePost = () => {
     try {
      const token = localStorage.getItem('token');
 
+<<<<<<< HEAD
      const response = await axios.post(
   "https://linkup-144b.onrender.com/api/posts/makepost",
   formData,
@@ -35,6 +36,16 @@ const CreatePost = () => {
     headers: { Authorization: `Bearer ${token}` },
     withCredentials: true
   }
+=======
+      const response = await axios.post(
+        "https://linkup-144b.onrender.com/api/posts/makepost",
+         formData,
+       {
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    }
+>>>>>>> 428727c (added community feature)
 );
 
       if (response.status === 201 || response.status === 200) {
