@@ -25,8 +25,6 @@ const chatSockets = (io) => {
       console.log(`👤 User ${userId} joined their private room.`);
     });
 
-<<<<<<< HEAD
-=======
     socket.on('community:join-room', async ({ communityId, userId }) => {
       try {
         if (!communityId) return;
@@ -55,8 +53,65 @@ const chatSockets = (io) => {
       }
     });
 
+    // Community Group Chat room (strictly accepted members only)
+    socket.on('community:chat:join', async ({ communityId }) => {
+      try {
+        if (!communityId || !verifiedUserId) return;
+        const community = await Community.findById(communityId).select('isDeleted chatEnabled');
+        if (!community || community.isDeleted || !community.chatEnabled) return;
+
+        const membership = await CommunityMembership.findOne({
+          community: communityId,
+          user: verifiedUserId,
+          status: 'accepted',
+        });
+        if (!membership) return;
+
+        socket.join(`community-chat:${communityId}`);
+        socket.data.communityChatId = communityId;
+        socket.to(`community-chat:${communityId}`).emit('community:member:online', {
+          communityId,
+          userId: verifiedUserId,
+        });
+      } catch (err) {
+        console.error('Socket community:chat:join error:', err.message);
+      }
+    });
+
+    socket.on('community:chat:leave', ({ communityId }) => {
+      if (communityId) {
+        socket.leave(`community-chat:${communityId}`);
+        if (verifiedUserId) {
+          socket.to(`community-chat:${communityId}`).emit('community:member:offline', {
+            communityId,
+            userId: verifiedUserId,
+          });
+        }
+      }
+    });
+
+    socket.on('community:typing:start', ({ communityId, username }) => {
+      if (communityId && verifiedUserId) {
+        socket.to(`community-chat:${communityId}`).emit('community:typing', {
+          communityId,
+          userId: verifiedUserId,
+          username,
+          isTyping: true,
+        });
+      }
+    });
+
+    socket.on('community:typing:stop', ({ communityId }) => {
+      if (communityId && verifiedUserId) {
+        socket.to(`community-chat:${communityId}`).emit('community:typing', {
+          communityId,
+          userId: verifiedUserId,
+          isTyping: false,
+        });
+      }
+    });
+
   
->>>>>>> 428727c (added community feature)
     socket.on('send_message', async (data) => {
       try {
         const { senderId, receiverId, message } = data;

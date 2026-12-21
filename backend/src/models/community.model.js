@@ -83,11 +83,14 @@ const communitySchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    chatEnabled: {
+      type: Boolean,
+      default: true,
+    },
   },
   { timestamps: true }
 );
 
-communitySchema.index({ slug: 1 }, { unique: true });
 communitySchema.index({ category: 1, isDeleted: 1 });
 communitySchema.index({ privacy: 1, isDeleted: 1 });
 communitySchema.index({ memberCount: -1, createdAt: -1 });

@@ -23,6 +23,8 @@ const notificationSchema = new mongoose.Schema(
         'community_member_banned',
         'community_role_updated',
         'community_new_post',
+        'community_mention',
+        'community_reply',
       ],
       required: true,
     },

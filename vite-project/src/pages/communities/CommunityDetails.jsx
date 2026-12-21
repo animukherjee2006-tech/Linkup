@@ -15,6 +15,7 @@ import {
 import communityService, { COMMUNITY_CATEGORIES } from '../../services/communityService';
 import { socket } from '../../socket/socket';
 import CommunityPost from '../../components/communities/CommunityPost';
+import CommunityChat from '../../components/communities/CommunityChat';
 import {
   isAcceptedMember,
   isPendingMember,
@@ -333,17 +334,17 @@ const CommunityDetails = () => {
 
         <div className="p-6 pt-0">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-10 mb-4">
-            <div className="flex items-end gap-4">
-              <div className="w-24 h-24 rounded-2xl border-4 border-white bg-indigo-100 text-indigo-600 font-bold text-3xl flex items-center justify-center overflow-hidden shadow-md">
+            <div className="flex flex-col sm:flex-row sm:items-end gap-3 sm:gap-4">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl border-4 border-white bg-indigo-100 text-indigo-600 font-bold text-2xl sm:text-3xl flex items-center justify-center overflow-hidden shadow-md flex-shrink-0">
                 {community.profileImage ? (
                   <img src={community.profileImage} alt={community.name} className="w-full h-full object-cover" />
                 ) : (
                   community.name.charAt(0).toUpperCase()
                 )}
               </div>
-              <div className="pb-1">
-                <h1 className="text-2xl font-bold text-gray-900">{community.name}</h1>
-                <p className="text-xs text-gray-500 flex items-center gap-2 mt-0.5">
+              <div className="pb-1 min-w-0">
+                <h1 className="text-xl sm:text-2xl font-bold text-gray-900 truncate">{community.name}</h1>
+                <p className="text-xs text-gray-500 flex flex-wrap items-center gap-x-2 gap-y-1 mt-0.5">
                   <span>c/{community.slug}</span>
                   <span>·</span>
                   <span className="flex items-center gap-1">
@@ -401,6 +402,20 @@ const CommunityDetails = () => {
                 {tab}
               </button>
             ))}
+
+            {isAcceptedMember(myMembership) && community.chatEnabled !== false && (
+              <button
+                onClick={() => {
+                  setActiveTab('chat');
+                  fetchMembers();
+                }}
+                className={`px-4 py-2 rounded-xl text-sm font-semibold transition ${
+                  activeTab === 'chat' ? 'bg-indigo-600 text-white' : 'text-gray-600 hover:bg-gray-50'
+                }`}
+              >
+                Chat
+              </button>
+            )}
 
             {isAdminOrOwner(myMembership) && (
               <>
@@ -516,6 +531,15 @@ const CommunityDetails = () => {
             </div>
           )}
 
+          {activeTab === 'chat' && isAcceptedMember(myMembership) && (
+            <CommunityChat
+              community={community}
+              currentUserId={currentUserId}
+              canModerate={isModeratorOrAbove(myMembership)}
+              members={members}
+            />
+          )}
+
           {activeTab === 'about' && (
             <div className="bg-white rounded-2xl border border-gray-100 p-6 space-y-3">
               <h2 className="text-lg font-bold text-gray-900">About {community.name}</h2>
@@ -552,7 +576,7 @@ const CommunityDetails = () => {
               {members.map((m) => (
                 <div
                   key={m._id}
-                  className="flex items-center justify-between p-3 rounded-xl border border-gray-100"
+                  className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl border border-gray-100"
                 >
                   <div>
                     <p className="font-semibold text-sm text-gray-900">
@@ -597,7 +621,7 @@ const CommunityDetails = () => {
                 requests.map((r) => (
                   <div
                     key={r._id}
-                    className="flex items-center justify-between p-3 rounded-xl border border-gray-100"
+                    className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl border border-gray-100"
                   >
                     <div>
                       <p className="font-semibold text-sm text-gray-900">

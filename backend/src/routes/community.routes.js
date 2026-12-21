@@ -11,6 +11,7 @@ const {
 const communityController = require('../controller/community.controller');
 const membershipController = require('../controller/communityMembership.controller');
 const postController = require('../controller/communityPost.controller');
+const chatController = require('../controller/communityChat.controller');
 
 // User's own communities
 router.get('/me/all', authMiddleware, communityController.getMyCommunities);
@@ -137,6 +138,58 @@ router.post(
   loadCommunity,
   requireAcceptedMember,
   postController.addCommentToPost
+);
+
+// Community Group Chat
+router.get(
+  '/:communityId/messages',
+  authMiddleware,
+  loadCommunity,
+  requireAcceptedMember,
+  chatController.getMessages
+);
+router.get(
+  '/:communityId/messages/pinned',
+  authMiddleware,
+  loadCommunity,
+  requireAcceptedMember,
+  chatController.getPinnedMessages
+);
+router.post(
+  '/:communityId/messages',
+  authMiddleware,
+  loadCommunity,
+  requireAcceptedMember,
+  upload.array('attachments', 4),
+  chatController.sendMessage
+);
+router.patch(
+  '/:communityId/messages/:messageId',
+  authMiddleware,
+  loadCommunity,
+  requireAcceptedMember,
+  chatController.editMessage
+);
+router.delete(
+  '/:communityId/messages/:messageId',
+  authMiddleware,
+  loadCommunity,
+  requireAcceptedMember,
+  chatController.deleteMessage
+);
+router.post(
+  '/:communityId/messages/:messageId/reactions',
+  authMiddleware,
+  loadCommunity,
+  requireAcceptedMember,
+  chatController.toggleReaction
+);
+router.post(
+  '/:communityId/messages/:messageId/pin',
+  authMiddleware,
+  loadCommunity,
+  requireCommunityRole('owner', 'admin', 'moderator'),
+  chatController.togglePinMessage
 );
 
 module.exports = router;
