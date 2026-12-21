@@ -31,6 +31,10 @@ const userschema= new mongoose.Schema({
         type:String,
         required:true
     },
+    isverified: {
+        type: Boolean,
+        default: false
+    },
     interests: {
         type: [String],
         default: []
