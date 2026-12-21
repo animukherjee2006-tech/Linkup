@@ -1,268 +1,286 @@
-import React from 'react'
+import React, { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar'
-import { useNavigate } from 'react-router-dom'
+import SnowCursor from '../components/SnowCursor'
+
+const TRENDING_CIRCLES = [
+  {
+    rank: 1,
+    title: 'Weekend Builders',
+    members: '2.4k active',
+    tag: 'Tech & Design',
+    gradient: 'from-blue-600 via-indigo-700 to-slate-900',
+  },
+  {
+    rank: 2,
+    title: 'Late Night Cinema',
+    members: '4.1k active',
+    tag: 'Movies',
+    gradient: 'from-indigo-600 via-blue-800 to-slate-900',
+  },
+  {
+    rank: 3,
+    title: 'Indie Dev Club',
+    members: '1.8k active',
+    tag: 'Coding',
+    gradient: 'from-sky-500 via-blue-700 to-indigo-950',
+  },
+  {
+    rank: 4,
+    title: 'Trail Runners',
+    members: '980 active',
+    tag: 'Fitness',
+    gradient: 'from-blue-500 via-sky-700 to-slate-900',
+  },
+]
+
+const FEATURES = [
+  {
+    title: 'Private Circles',
+    description:
+      'Build focused groups for close friends, study squads, or local meetups with zero algorithmic noise.',
+  },
+  {
+    title: 'Real-time Threads',
+    description:
+      'Jump from a quick DM to an active group conversation with fast, clean messaging.',
+  },
+  {
+    title: 'Discover Communities',
+    description:
+      'Browse trending spaces built around movies, coding, music, books, and weekend hobbies.',
+  },
+  {
+    title: 'Cross-Platform Ready',
+    description:
+      'Stay connected seamlessly whether you are on your laptop, tablet, or phone.',
+  },
+]
+
+const FAQS = [
+  {
+    q: 'What is Linkup?',
+    a: 'Linkup is a community and messaging platform designed for meaningful conversations without endless algorithmic feeds.',
+  },
+  {
+    q: 'Is it free to join?',
+    a: 'Yes. Creating an account, joining communities, and messaging friends is completely free.',
+  },
+  {
+    q: 'Can I create my own private group?',
+    a: 'Absolutely. You can spin up invite-only circles for your friends, team, or local club in seconds.',
+  },
+]
 
 function Landing() {
   const navigate = useNavigate()
+  const [email, setEmail] = useState('')
+  const [openFaq, setOpenFaq] = useState(0)
+  const [tilts, setTilts] = useState({})
+
+  const handleGetStarted = (e) => {
+    e.preventDefault()
+    navigate('/register', { state: { email } })
+  }
+
+  const handleCardMove = (rank, e) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    const px = (e.clientX - rect.left) / rect.width - 0.5
+    const py = (e.clientY - rect.top) / rect.height - 0.5
+    setTilts((prev) => ({
+      ...prev,
+      [rank]: {
+        rx: (-py * 12).toFixed(2),
+        ry: (px * 12).toFixed(2),
+        gx: ((px + 0.5) * 100).toFixed(0),
+        gy: ((py + 0.5) * 100).toFixed(0),
+      },
+    }))
+  }
+
+  const handleCardLeave = (rank) => {
+    setTilts((prev) => ({ ...prev, [rank]: null }))
+  }
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 overflow-hidden">
+    <div className="min-h-screen bg-slate-50 text-slate-900 selection:bg-blue-600 selection:text-white">
+      <SnowCursor />
       <Navbar />
 
       <main>
         {/* Hero Section */}
-        <section className="relative px-5 pt-20 pb-28 md:pt-32 md:pb-36 text-center overflow-hidden">
-          <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-blue-100 rounded-full blur-3xl opacity-50 -z-10" />
+        <section className="relative flex min-h-[90vh] items-center justify-center overflow-hidden border-b-8 border-slate-200/80 px-4 pt-24 pb-16">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(59,130,246,0.22),_transparent_62%)]" />
+          <div className="pointer-events-none absolute -top-32 left-1/2 h-[30rem] w-[48rem] -translate-x-1/2 rounded-full bg-gradient-to-tr from-blue-200/70 via-indigo-200/50 to-sky-100/70 blur-3xl" />
 
-          <div className="absolute top-40 -left-32 w-72 h-72 bg-indigo-100 rounded-full blur-3xl opacity-40 -z-10" />
+          <div
+            className="pointer-events-none absolute inset-0 opacity-40"
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, rgba(148,163,184,0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.14) 1px, transparent 1px)',
+              backgroundSize: '48px 48px',
+            }}
+          />
 
-          <div className="absolute top-20 -right-32 w-72 h-72 bg-sky-100 rounded-full blur-3xl opacity-40 -z-10" />
+          <div className="relative z-10 mx-auto max-w-3xl text-center">
+            <h1 className="text-4xl font-black tracking-tight text-slate-950 sm:text-5xl md:text-6xl lg:leading-[1.08]">
+              Real conversations,{' '}
+              <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 bg-clip-text text-transparent">
+                communities
+              </span>
+              , and circles.
+            </h1>
 
-          <div className="max-w-6xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-blue-100 text-blue-600 text-sm font-semibold mb-8">
-              <span className="w-2 h-2 bg-blue-600 rounded-full animate-pulse"></span>
-              A better way to connect
-            </div>
-
-            <div className="text-5xl sm:text-6xl md:text-8xl font-extrabold tracking-tight leading-[1.02]">
-              <h1 className="bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-500 bg-clip-text text-transparent">
-                Connect with people
-              </h1>
-
-              <h1 className="text-gray-950">
-                who truly matter.
-              </h1>
-            </div>
-
-            <p className="mt-8 mx-auto max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-gray-600">
-              Share moments, discover communities, start conversations, and
-              build meaningful connections with people from around the world.
+            <p className="mt-5 text-lg font-medium text-slate-700 sm:text-xl">
+              No algorithmic clutter. Just people who actually matter.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10">
+            <p className="mt-4 text-sm text-slate-500 sm:text-base">
+              Ready to join? Enter your email to create your account.
+            </p>
+
+            <form
+              onSubmit={handleGetStarted}
+              className="mx-auto mt-6 flex max-w-xl flex-col gap-3 sm:flex-row"
+            >
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Email address"
+                className="w-full rounded-xl border border-slate-300/80 bg-white/75 px-4 py-3.5 text-base text-slate-900 placeholder-slate-400 shadow-sm backdrop-blur-md transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:flex-1"
+              />
               <button
-                onClick={() => navigate('/register')}
-                className="group w-full sm:w-auto min-w-[190px] bg-blue-600 text-white px-8 py-4 rounded-xl text-lg font-bold shadow-lg shadow-blue-200 hover:bg-blue-700 hover:-translate-y-1 transition-all active:scale-95"
+                type="submit"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-3.5 text-base font-bold text-white shadow-lg shadow-blue-200 transition hover:-translate-y-0.5 hover:bg-blue-700 active:scale-[0.98]"
               >
                 Get Started
-                <span className="inline-block ml-2 group-hover:translate-x-1 transition-transform">
-                  →
-                </span>
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                </svg>
               </button>
+            </form>
+          </div>
+        </section>
 
-              <button
-                onClick={() => navigate('/login')}
-                className="w-full sm:w-auto min-w-[190px] bg-white text-gray-900 border border-gray-300 px-8 py-4 rounded-xl text-lg font-bold hover:border-blue-400 hover:text-blue-600 hover:-translate-y-1 transition-all active:scale-95"
+        {/* Trending Now Row */}
+        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-10">
+          <h2 className="text-xl font-bold text-slate-950 sm:text-2xl">
+            Trending Communities
+          </h2>
+
+          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" style={{ perspective: '1000px' }}>
+            {TRENDING_CIRCLES.map((circle) => {
+              const t = tilts[circle.rank]
+              return (
+                <Link
+                  key={circle.rank}
+                  to="/register"
+                  onMouseMove={(e) => handleCardMove(circle.rank, e)}
+                  onMouseLeave={() => handleCardLeave(circle.rank)}
+                  style={{
+                    transform: t
+                      ? `rotateX(${t.rx}deg) rotateY(${t.ry}deg) translateY(-6px)`
+                      : 'rotateX(0deg) rotateY(0deg) translateY(0px)',
+                  }}
+                  className="group relative overflow-hidden rounded-2xl border border-white/60 shadow-lg shadow-slate-200/70 transition-[box-shadow,transform] duration-200 ease-out hover:shadow-xl hover:shadow-blue-200/70"
+                >
+                  {t && (
+                    <div
+                      className="pointer-events-none absolute inset-0 z-10 opacity-35 transition-opacity duration-200"
+                      style={{
+                        background: `radial-gradient(circle at ${t.gx}% ${t.gy}%, rgba(255,255,255,0.65), transparent 55%)`,
+                      }}
+                    />
+                  )}
+                  <div className={`relative z-0 flex h-52 flex-col justify-between bg-gradient-to-br ${circle.gradient} p-5`}>
+                    <div className="flex items-start justify-between">
+                      <span className="rounded-lg border border-white/20 bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
+                        {circle.tag}
+                      </span>
+                      <span className="text-5xl font-black leading-none text-white/25 transition-colors group-hover:text-sky-300/90">
+                        {circle.rank}
+                      </span>
+                    </div>
+
+                    <div>
+                      <h3 className="text-lg font-bold text-white">
+                        {circle.title}
+                      </h3>
+                      <p className="mt-1 text-xs font-medium text-sky-200">
+                        {circle.members}
+                      </p>
+                    </div>
+                  </div>
+                </Link>
+              )
+            })}
+          </div>
+        </section>
+
+        {/* More Reasons to Join */}
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-10">
+          <h2 className="text-xl font-bold text-slate-950 sm:text-2xl">
+            More Reasons to Join
+          </h2>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {FEATURES.map((feature) => (
+              <div
+                key={feature.title}
+                className="flex flex-col justify-between rounded-2xl border border-white/70 bg-white/60 p-6 shadow-sm backdrop-blur-xl ring-1 ring-slate-900/5 transition duration-300 hover:-translate-y-1 hover:bg-white/85 hover:shadow-md"
               >
-                Explore Feed
-              </button>
-            </div>
-
-            <div className="mt-16 flex flex-wrap justify-center items-center gap-8 md:gap-14 text-sm text-gray-500">
-              <div>
-                <p className="text-2xl font-bold text-gray-900">10K+</p>
-                <p>Connections</p>
-              </div>
-
-              <div className="w-px h-10 bg-gray-200 hidden sm:block"></div>
-
-              <div>
-                <p className="text-2xl font-bold text-gray-900">5K+</p>
-                <p>Communities</p>
-              </div>
-
-              <div className="w-px h-10 bg-gray-200 hidden sm:block"></div>
-
-              <div>
-                <p className="text-2xl font-bold text-gray-900">24/7</p>
-                <p>Conversations</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Features */}
-        <section className="px-5 pb-28">
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-14">
-              <p className="text-blue-600 font-bold text-sm uppercase tracking-widest">
-                Everything you need
-              </p>
-
-              <h2 className="mt-3 text-3xl md:text-5xl font-extrabold tracking-tight text-gray-950">
-                Connect. Share. Discover.
-              </h2>
-
-              <p className="mt-5 max-w-2xl mx-auto text-gray-600 text-base md:text-lg">
-                Linkup brings everything together to make online connections
-                simpler and more meaningful.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="group relative p-8 rounded-3xl border border-gray-200 bg-white hover:border-blue-200 hover:shadow-2xl hover:shadow-blue-100/50 hover:-translate-y-2 transition-all duration-300">
-                <div className="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center mb-7 group-hover:bg-blue-600 transition-colors">
-                  <span className="text-blue-600 font-bold text-lg group-hover:text-white transition-colors">
-                    01
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-bold text-gray-950 mb-3">
-                  Build Your Network
-                </h3>
-
-                <p className="text-gray-600 leading-relaxed">
-                  Find people you know, meet new friends, and grow your
-                  network with meaningful connections.
-                </p>
-
-                <div className="mt-7 text-blue-600 font-semibold text-sm">
-                  Grow your network →
-                </div>
-              </div>
-
-              <div className="group relative p-8 rounded-3xl border border-gray-200 bg-white hover:border-indigo-200 hover:shadow-2xl hover:shadow-indigo-100/50 hover:-translate-y-2 transition-all duration-300">
-                <div className="w-14 h-14 rounded-2xl bg-indigo-50 flex items-center justify-center mb-7 group-hover:bg-indigo-600 transition-colors">
-                  <span className="text-indigo-600 font-bold text-lg group-hover:text-white transition-colors">
-                    02
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-bold text-gray-950 mb-3">
-                  Real-time Conversations
-                </h3>
-
-                <p className="text-gray-600 leading-relaxed">
-                  Talk with your friends instantly through simple and
-                  seamless real-time messaging.
-                </p>
-
-                <div className="mt-7 text-indigo-600 font-semibold text-sm">
-                  Start chatting →
-                </div>
-              </div>
-
-              <div className="group relative p-8 rounded-3xl border border-gray-200 bg-white hover:border-sky-200 hover:shadow-2xl hover:shadow-sky-100/50 hover:-translate-y-2 transition-all duration-300">
-                <div className="w-14 h-14 rounded-2xl bg-sky-50 flex items-center justify-center mb-7 group-hover:bg-sky-600 transition-colors">
-                  <span className="text-sky-600 font-bold text-lg group-hover:text-white transition-colors">
-                    03
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-bold text-gray-950 mb-3">
-                  Discover New People
-                </h3>
-
-                <p className="text-gray-600 leading-relaxed">
-                  Explore communities, discover new interests, and meet
-                  people who share your passions.
-                </p>
-
-                <div className="mt-7 text-sky-600 font-semibold text-sm">
-                  Start discovering →
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Community Section */}
-        <section className="px-5 pb-28">
-          <div className="max-w-6xl mx-auto">
-            <div className="relative overflow-hidden rounded-[2rem] bg-gray-950 px-7 py-16 md:px-16 md:py-20">
-              <div className="absolute -top-32 -right-32 w-80 h-80 bg-blue-600 rounded-full blur-3xl opacity-40"></div>
-
-              <div className="absolute -bottom-40 left-10 w-80 h-80 bg-indigo-600 rounded-full blur-3xl opacity-30"></div>
-
-              <div className="relative z-10 grid md:grid-cols-2 gap-12 items-center">
                 <div>
-                  <p className="text-blue-400 font-bold text-sm uppercase tracking-widest">
-                    Your community awaits
+                  <h3 className="text-lg font-bold text-slate-950">
+                    {feature.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                    {feature.description}
                   </p>
-
-                  <h2 className="mt-4 text-3xl md:text-5xl font-extrabold text-white leading-tight">
-                    Find your people.
-                    <br />
-                    <span className="text-blue-400">Find your place.</span>
-                  </h2>
-
-                  <p className="mt-6 text-gray-400 text-base md:text-lg leading-relaxed max-w-xl">
-                    Whether you're here to catch up with friends, meet new
-                    people, or find a community that feels like home, Linkup
-                    gives you a place to do it.
-                  </p>
-
-                  <button
-                    onClick={() => navigate('/register')}
-                    className="mt-8 px-7 py-3.5 bg-white text-gray-950 rounded-xl font-bold hover:bg-blue-50 hover:-translate-y-1 transition-all active:scale-95"
-                  >
-                    Join Linkup
-                  </button>
                 </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-6">
-                    <p className="text-3xl font-bold text-white">10K+</p>
-                    <p className="mt-2 text-gray-400 text-sm">
-                      Active connections
-                    </p>
-                  </div>
-
-                  <div className="bg-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-6">
-                    <p className="text-3xl font-bold text-white">5K+</p>
-                    <p className="mt-2 text-gray-400 text-sm">
-                      Growing communities
-                    </p>
-                  </div>
-
-                  <div className="bg-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-6">
-                    <p className="text-3xl font-bold text-white">24/7</p>
-                    <p className="mt-2 text-gray-400 text-sm">
-                      Conversations
-                    </p>
-                  </div>
-
-                  <div className="bg-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-6">
-                    <p className="text-3xl font-bold text-white">∞</p>
-                    <p className="mt-2 text-gray-400 text-sm">
-                      New possibilities
-                    </p>
-                  </div>
-                </div>
+                <div className="mt-6 h-1 w-10 rounded-full bg-gradient-to-r from-blue-600 to-indigo-500 transition-all duration-300 group-hover:w-16" />
               </div>
-            </div>
+            ))}
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="relative bg-blue-600 px-6 py-24 md:py-28 text-center overflow-hidden">
-          <div className="absolute -top-32 -left-32 w-80 h-80 bg-white rounded-full blur-3xl opacity-10"></div>
+        {/* FAQ Accordion */}
+        <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-10">
+          <h2 className="text-2xl font-bold text-slate-950 sm:text-3xl">
+            Frequently Asked Questions
+          </h2>
 
-          <div className="absolute -bottom-40 -right-20 w-96 h-96 bg-indigo-900 rounded-full blur-3xl opacity-20"></div>
-
-          <div className="relative z-10 max-w-3xl mx-auto">
-            <p className="text-blue-200 font-bold uppercase tracking-widest text-sm">
-              Start today
-            </p>
-
-            <h2 className="mt-4 text-4xl md:text-6xl font-extrabold text-white tracking-tight">
-              Ready to connect?
-            </h2>
-
-            <p className="mt-6 text-blue-100 text-base md:text-xl leading-relaxed">
-              Create your account and start building your network on Linkup.
-            </p>
-
-            <button
-              onClick={() => navigate('/register')}
-              className="mt-9 px-9 py-4 bg-white text-blue-600 font-bold text-lg rounded-xl shadow-xl hover:bg-gray-100 hover:-translate-y-1 transition-all active:scale-95"
-            >
-              Create Your Account
-            </button>
-
-            <p className="mt-5 text-sm text-blue-200">
-              It only takes a minute to get started.
-            </p>
+          <div className="mt-6 space-y-2.5">
+            {FAQS.map((item, idx) => {
+              const isOpen = openFaq === idx
+              return (
+                <div
+                  key={item.q}
+                  className="overflow-hidden rounded-xl border border-slate-200/80 bg-white/75 shadow-sm backdrop-blur-md transition"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                    className="flex w-full items-center justify-between px-6 py-5 text-left text-base font-semibold text-slate-900 transition hover:bg-blue-50/50 sm:text-lg"
+                  >
+                    <span>{item.q}</span>
+                    <span
+                      className={`text-2xl font-light leading-none text-blue-600 transition-transform duration-200 ${
+                        isOpen ? 'rotate-45' : ''
+                      }`}
+                    >
+                      +
+                    </span>
+                  </button>
+                  {isOpen && (
+                    <div className="border-t border-slate-200/70 px-6 py-5 text-sm leading-relaxed text-slate-600 sm:text-base">
+                      {item.a}
+                    </div>
+                  )}
+                </div>
+              )
+            })}
           </div>
         </section>
       </main>
