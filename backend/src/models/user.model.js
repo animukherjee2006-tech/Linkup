@@ -35,6 +35,15 @@ const userschema= new mongoose.Schema({
         type: Boolean,
         default: false
     },
+    bio: {
+        type: String,
+        maxlength: 300,
+        default: ''
+    },
+    avatar: {
+        type: String,
+        default: ''
+    },
     interests: {
         type: [String],
         default: []

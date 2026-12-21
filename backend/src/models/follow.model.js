@@ -15,6 +15,7 @@ const followchema= new mongoose.Schema({
     timestamps:true
 })
 
+followchema.index({ follower: 1, following: 1 }, { unique: true })
 const followmodel= mongoose.model('Follow',followchema)
 
 module.exports= followmodel

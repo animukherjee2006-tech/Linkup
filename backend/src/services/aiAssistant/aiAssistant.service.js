@@ -1,8 +1,8 @@
 const { LINKUP_SYSTEM_PROMPT, OUT_OF_SCOPE_MESSAGE } = require('./systemPrompt');
 const { validateScope } = require('./scopeValidator.service');
 
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
-const CHAT_MODEL = process.env.GEMINI_CHAT_MODEL || 'gemini-2.0-flash';
+const GROQ_API_KEY = process.env.GROQ_API_KEY;
+const CHAT_MODEL = process.env.GROQ_CHAT_MODEL || 'openai/gpt-oss-20b';
 
 const generateLinkupResponse = async ({ prompt, history = [] }) => {
   const scope = validateScope(prompt);
@@ -16,50 +16,50 @@ const generateLinkupResponse = async ({ prompt, history = [] }) => {
     return { reply: OUT_OF_SCOPE_MESSAGE, blocked: true };
   }
 
-  if (!GEMINI_API_KEY) {
+  if (!GROQ_API_KEY) {
     return {
       reply:
-        "Linkup AI is ready, but `GEMINI_API_KEY` is not configured in `backend/.env` yet. Add your Gemini API key to enable live AI generation.",
+        "Linkup AI is ready, but `GROQ_API_KEY` is not configured in `backend/.env` yet. Add your Groq API key to enable live AI generation.",
       blocked: false,
     };
   }
 
-  const contents = [
+  const messages = [
+    { role: 'system', content: LINKUP_SYSTEM_PROMPT },
     ...history.slice(-8).map((m) => ({
-      role: m.role === 'assistant' ? 'model' : 'user',
-      parts: [{ text: String(m.content || '').slice(0, 1500) }],
+      role: m.role === 'assistant' ? 'assistant' : 'user',
+      content: String(m.content || '').slice(0, 1500),
     })),
     {
       role: 'user',
-      parts: [{ text: prompt }],
+      content: prompt,
     },
   ];
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${CHAT_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
+  const url = 'https://api.groq.com/openai/v1/chat/completions';
   const response = await fetch(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${GROQ_API_KEY}`,
+    },
     body: JSON.stringify({
-      system_instruction: {
-        parts: [{ text: LINKUP_SYSTEM_PROMPT }],
-      },
-      contents,
-      generationConfig: {
-        temperature: 0.7,
-        maxOutputTokens: 600,
-      },
+      model: CHAT_MODEL,
+      messages,
+      temperature: 0.7,
+      max_tokens: 600,
     }),
   });
 
   if (!response.ok) {
     const errText = await response.text();
-    console.error('Gemini AI Assistant error:', response.status, errText);
+    console.error('Groq AI Assistant error:', response.status, errText);
     throw new Error('AI service is temporarily unavailable');
   }
 
   const data = await response.json();
   const reply =
-    data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || OUT_OF_SCOPE_MESSAGE;
+    data?.choices?.[0]?.message?.content?.trim() || OUT_OF_SCOPE_MESSAGE;
 
   return { reply, blocked: false };
 };

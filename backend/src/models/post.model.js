@@ -20,6 +20,18 @@ const postschema = new mongoose.Schema({
         enum: ["image", "video", "text"],
         default: "text"
     },
+    isReel: {
+        type: Boolean,
+        default: false
+    },
+    views: {
+        type: Number,
+        default: 0
+    },
+    shares: {
+        type: Number,
+        default: 0
+    },
     embedding: {
         type: [Number],
         default: undefined

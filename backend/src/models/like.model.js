@@ -17,5 +17,6 @@ const likeschema= new mongoose.Schema({
 })
 
 const likemodel= mongoose.model('Like',likeschema)
+likeschema.index({ user: 1, post: 1 }, { unique: true })
 
 module.exports= likemodel
