@@ -28,6 +28,8 @@ import MyCommunities from './pages/communities/MyCommunities';
 import CommunityDetails from './pages/communities/CommunityDetails';
 import Explore from './pages/Explore';
 import LinkupAI from './pages/LinkupAI';
+import Reels from './pages/Reels';
+import Saved from './pages/Saved';
 
 function App() {
   return (
@@ -63,6 +65,8 @@ function App() {
             {/* Other Features */}
             <Route path="search" element={<Search />} />
             <Route path="explore" element={<Explore />} />
+            <Route path="reels" element={<Reels />} />
+            <Route path="saved" element={<Saved />} />
             <Route path="ai-assistant" element={<LinkupAI />} />
             <Route path="settings" element={<Settings />} />
             <Route path="chat" element={<ChatPage />} />

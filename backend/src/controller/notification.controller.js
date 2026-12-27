@@ -67,3 +67,30 @@ exports.markAllAsRead = async (req, res) => {
     return res.status(500).json({ success: false, message: 'Failed to mark all as read' });
   }
 };
+
+exports.deleteNotification = async (req, res) => {
+  try {
+    const { notificationId } = req.params;
+    const deleted = await Notification.findOneAndDelete({
+      _id: notificationId,
+      recipient: req.user._id,
+    });
+    if (!deleted) {
+      return res.status(404).json({ success: false, message: 'Notification not found' });
+    }
+    return res.status(200).json({ success: true, message: 'Notification deleted' });
+  } catch (error) {
+    console.error('deleteNotification error:', error);
+    return res.status(500).json({ success: false, message: 'Failed to delete notification' });
+  }
+};
+
+exports.clearAllNotifications = async (req, res) => {
+  try {
+    await Notification.deleteMany({ recipient: req.user._id });
+    return res.status(200).json({ success: true, message: 'All notifications cleared' });
+  } catch (error) {
+    console.error('clearAllNotifications error:', error);
+    return res.status(500).json({ success: false, message: 'Failed to clear notifications' });
+  }
+};
